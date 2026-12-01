@@ -15,6 +15,7 @@ export class LancamentoLista implements OnInit {
   lancamentos = signal<LancamentoResponse[]>([]);
   carregando = signal(false);
   erro = signal('');
+  lancamentoSelecionado: LancamentoResponse | null = null;
  
   constructor(private lancamentoService: LancamentoService) {}
   ngOnInit(): void { this.carregar(); }
@@ -34,5 +35,17 @@ export class LancamentoLista implements OnInit {
       }
     });
   }
+  editar(lacamento: LancamentoResponse): void {
+    this.lancamentoSelecionado = { ...lacamento };
+  }
+  aoSalvar(): void {
+    this.lancamentoSelecionado = null;
+    this.carregar();
+  }
+
+  aoCancelar(): void {
+    this.lancamentoSelecionado = null;
+  }
+
 }
 
