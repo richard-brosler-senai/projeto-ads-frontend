@@ -38,6 +38,28 @@ export class LancamentoLista implements OnInit {
   editar(lacamento: LancamentoResponse): void {
     this.lancamentoSelecionado = { ...lacamento };
   }
+
+  excluir(id: number): void {
+    if (!confirm('Deseja excluir o lançamento?')) {
+        return;
+    }
+
+    this.lancamentoService.excluir(id).subscribe({
+        next: () => {
+            this.lancamentos.update(lista =>
+                lista.filter(
+                    item => item.id !== id
+                )
+            );
+        },
+        error: () => {
+            this.erro.set(
+                'Erro ao excluir lançamento.'
+            );
+        }
+    });
+  }
+
   aoSalvar(): void {
     this.lancamentoSelecionado = null;
     this.carregar();
@@ -48,4 +70,3 @@ export class LancamentoLista implements OnInit {
   }
 
 }
-
